@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>重型机甲 · 单人驾驶试验 0.18</title>
+<link rel="icon" href="data:,"><title>重型机甲 · 单人驾驶试验 0.19</title>
 <style>
 *{box-sizing:border-box}body{background:#080d10;color:#d6e6e9;margin:0;height:100dvh;display:grid;place-items:center;overflow:hidden;user-select:none;font-family:"Microsoft YaHei",sans-serif}
 main{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
@@ -13,11 +13,39 @@ canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 footer{background:#080f14ed;bottom:0;padding:.51cqw 0;width:100%;text-align:center;line-height:1.45;color:#b7c9cf;font-size:.96cqw}
 kbd{font:bold 1cqw monospace;color:#ffc375;margin-left:.62cqw}kbd:first-child{margin:0}
 #meter{position:absolute;left:1%;top:9%;background:#07181dee;color:#94f6de;padding:.45cqw;font:1.05cqw monospace;pointer-events:none}
+#duel{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums;--a:#75f4d3;--b:#ffa363}
+#duel header{margin:1.1cqw auto 0;width:71%;display:grid;grid-template-columns:1fr 1.17fr 1fr;align-items:center;background:linear-gradient(90deg,#061219f2,#0e222bf2,#061219f2);clip-path:polygon(0 0,100% 0,98% 100%,2% 100%);padding:.64cqw 2.2cqw .78cqw;gap:1.4cqw}
+.unit{color:var(--a);font:bold 1.08cqw monospace;letter-spacing:.055em}
+.unit:last-child{color:var(--b)}
+.unit b{float:right;font:inherit}
+.unit i{display:block;height:.67cqw;margin-top:.39cqw;background:#314048;mask:repeating-linear-gradient(100deg,#000 0 4.4%,transparent 4.5% 5%)}
+.unit em{display:block;height:100%;background:currentColor;transform-origin:left}
+#readout{text-align:center;color:#e6f1f3;font-size:1cqw;white-space:nowrap}
+#readout strong{display:block;letter-spacing:.09em;font-size:1.2cqw}
+#readout span{font-size:.89cqw;color:#bdcfd7}
+#duel[data-cue=alarm] strong{color:#ff9657}
+#duel[data-cue=open] strong{color:var(--a)}
+#timing{display:block;height:.18cqw;margin-top:.22cqw;background:#ff8d41}
+#duel[data-cue=open] #timing{background:var(--a)}
+#ticker{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);padding:.34cqw .82cqw;background:#08171de6;border-left:.17cqw solid var(--b);font-size:1.04cqw;white-space:nowrap}
+#result{position:absolute;top:32%;width:100%;padding:1.8cqw 0;text-align:center;background:linear-gradient(90deg,transparent,#061316ed 30% 70%,transparent);font-size:1.17cqw;letter-spacing:.09em}
+#result strong{font-size:2.6cqw;color:var(--a);display:block;margin:.4cqw}
+#impact{position:absolute;inset:0;pointer-events:none}
 </style>
 <main>
 <canvas id="scene" aria-label="单人驾驶舱"></canvas><div id="mask"></div>
 <output id="meter" hidden></output>
+<div id="impact"></div>
+<section id="duel" hidden>
+ <header id="bars">
+  <div class="unit"><b id="own"></b>我方　01<i><em id="ownBar"></em></i></div>
+  <div id="readout"><strong id="cue"></strong><span id="advice"></span><i id="timing"></i></div>
+  <div class="unit"><b id="foe"></b>对抗机　07<i><em id="foeBar"></em></i></div>
+ </header>
+ <div id="ticker" hidden></div>
+ <div id="result" hidden><span id="summary"></span><strong id="outcome"></strong><span id="again"></span></div>
+</section>
 <div id="fade" style="position:absolute;inset:0;pointer-events:none;background:black;opacity:0"></div><div id="aux" hidden></div><div id="hint" role="status"></div>
-<footer id="keys"><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 松开跳跃　<kbd>Shift + 移动</kbd> 助推　<kbd>Shift + 空格 / G</kbd> 飞行　<kbd>1 / 2</kbd> 重炮 / 臂刃　<kbd>左键</kbd> 攻击　<kbd>右键</kbd> 瞄准 / 蓄力　<kbd>Z</kbd> 肩部锁定　<kbd>N</kbd> 移动靶　<kbd>V</kbd> 外视　<kbd>E</kbd> 离座　<kbd>Esc</kbd> 释放　<kbd>R</kbd> 重置　<kbd>H</kbd> 隐藏</footer>
+<footer id="keys"><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 松开跳跃　<kbd>Shift + 移动</kbd> 助推　<kbd>Shift + 空格 / G</kbd> 飞行　<kbd>1 / 2</kbd> 重炮 / 臂刃　<kbd>左键</kbd> 攻击　<kbd>右键</kbd> 瞄准 / 蓄力　<kbd>Z</kbd> 肩部锁定　<kbd>Enter</kbd> 对抗　<kbd>N</kbd> 移动靶　<kbd>V</kbd> 外视　<kbd>E</kbd> 离座　<kbd>Esc</kbd> 释放　<kbd>R</kbd> 重置　<kbd>H</kbd> 隐藏</footer>
 </main>
-<script type="module" src="./game-074fea2b70c72269.js"></script></html>
+<script type="module" src="./game-f14d9dc6c288def5.js"></script></html>
