@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>重型机甲 · 单人驾驶试验 0.17.1</title>
+<style>
+*{box-sizing:border-box}body{background:#080d10;color:#d6e6e9;margin:0;height:100dvh;display:grid;place-items:center;overflow:hidden;user-select:none;font-family:"Microsoft YaHei",sans-serif}
+main{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#mask{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 11cqw #ffa74f;opacity:0}
+#hint,footer,#aux{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#hint{top:1.1%;font-size:1.12cqw;background:#0a191edd;color:#e3f2ee;letter-spacing:.055em;padding:.45cqw 1cqw;border-left:.2cqw solid #ffb95e}
+#hint.job{font-size:1.32cqw;font-weight:600;border-color:#75ebcd;background:#07181df5;font-variant-numeric:tabular-nums}#hint.job[data-phase=lost]{border-color:#ff9958;color:#ffbb89}#aux{top:3%;color:#aee7e0;font:1.25cqw monospace;background:#0d1b20e6;padding:.42cqw 1cqw}
+footer{background:#080f14ed;bottom:0;padding:.51cqw 0;width:100%;text-align:center;line-height:1.45;color:#b7c9cf;font-size:.96cqw}
+kbd{font:bold 1cqw monospace;color:#ffc375;margin-left:.62cqw}kbd:first-child{margin:0}
+</style>
+<main>
+<canvas id="scene" aria-label="单人驾驶舱"></canvas><div id="mask"></div>
+<div id="fade" style="position:absolute;inset:0;pointer-events:none;background:black;opacity:0"></div><div id="aux" hidden></div><div id="hint" role="status"></div>
+<footer id="keys"><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 松开跳跃　<kbd>Shift + 移动</kbd> 助推　<kbd>Shift + 空格 / G</kbd> 飞行　<kbd>1 / 2</kbd> 重炮 / 臂刃　<kbd>左键</kbd> 攻击　<kbd>右键</kbd> 瞄准 / 蓄力　<kbd>Z</kbd> 肩部锁定　<kbd>V</kbd> 外视　<kbd>E</kbd> 离座　<kbd>Esc</kbd> 释放　<kbd>R</kbd> 重置　<kbd>H</kbd> 隐藏</footer>
+</main>
+<script type="module" src="./game-757c240070059d96.js"></script></html>
