@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>重型机甲 · 单人驾驶试验 0.20</title>
+<link rel="icon" href="data:,"><title>重型机甲 · 单人驾驶试验 0.21</title>
 <style>
 *{box-sizing:border-box}body{background:#080d10;color:#d6e6e9;margin:0;height:100dvh;display:grid;place-items:center;overflow:hidden;user-select:none;font-family:"Microsoft YaHei",sans-serif}
 main{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
@@ -36,9 +36,22 @@ kbd{font:bold 1cqw monospace;color:#ffc375;margin-left:.62cqw}kbd:first-child{ma
 #suitSight:after{content:'';position:absolute;inset:42%;background:white;box-shadow:0 0 2px black}
 #suitSight.hit{border-color:#ff9348;transform:translate(-50%,-50%) scale(1.35)}
 #ticker.order{font-size:1.45cqw;font-weight:bold;letter-spacing:.09em;padding:.55cqw 1.4cqw;bottom:23%;color:#95ffe3;border-color:#95ffe3}
+#brief{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#061017f7,#061017ba 18%,transparent 48%),linear-gradient(90deg,#06101795,transparent 60%);color:#f9efda}
+#brief article{position:absolute;left:5%;bottom:7%;text-shadow:0 .15cqw .4cqw #0a1018}
+#brief small{font:700 1.05cqw monospace;color:#ffb770;letter-spacing:.22em}
+#brief h1{font-size:4.7cqw;letter-spacing:.12em;line-height:1.1;margin:.7cqw 0 1cqw}
+#brief p{margin:0 0 2cqw;font-size:1.32cqw;letter-spacing:.08em}
+#brief b{display:inline-block;background:#ffb665;padding:.75cqw 1.8cqw;font-size:1.32cqw;color:#121d27;text-shadow:none;clip-path:polygon(0 0,100% 0,100% 74%,94% 100%,0 100%)}
+#brief aside{position:absolute;right:4%;bottom:8%;font-size:1.02cqw;letter-spacing:.08em;color:#b6c4cf}
+main:has(#brief:not([hidden])) #scene{cursor:pointer}
 </style>
 <main>
 <canvas id="scene" aria-label="单人驾驶舱"></canvas><div id="mask"></div>
+<section id="brief" hidden>
+ <article><small>东环区　/　行动 01　　 V 0.21</small><h1>巢塔清剿</h1>
+ <p>穿外骨骼突围，呼叫重型机甲，摧毁三处巨型目标。</p>
+ <b>点击出击　 M</b></article><aside>旧版试验场　　<kbd>E</kbd> 驾驶　 <kbd>Enter</kbd> 对抗</aside>
+</section>
 <output id="meter" hidden></output>
 <div id="impact"></div><div id="suitSight" hidden></div><canvas id="radar" width="220" height="330" hidden></canvas>
 <section id="duel" hidden>
@@ -53,4 +66,4 @@ kbd{font:bold 1cqw monospace;color:#ffc375;margin-left:.62cqw}kbd:first-child{ma
 <div id="fade" style="position:absolute;inset:0;pointer-events:none;background:black;opacity:0"></div><div id="aux" hidden></div><div id="hint" role="status"></div>
 <footer id="keys"><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 松开跳跃　<kbd>Shift + 移动</kbd> 助推　<kbd>Shift + 空格 / G</kbd> 飞行　<kbd>1 / 2</kbd> 重炮 / 臂刃　<kbd>左键</kbd> 攻击　<kbd>右键</kbd> 瞄准 / 蓄力　<kbd>Z</kbd> 肩部锁定　<kbd>Enter</kbd> 对抗　<kbd>N</kbd> 移动靶　<kbd>V</kbd> 外视　<kbd>E</kbd> 离座　<kbd>Esc</kbd> 释放　<kbd>R</kbd> 重置　<kbd>H</kbd> 隐藏</footer>
 </main>
-<script type="module" src="./game-786dd833ec0d556f.js"></script></html>
+<script type="module" src="./game-2bc5af1e997a139b.js"></script></html>
